@@ -7,26 +7,42 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
+  id        String    @id @default(uuid())
   name      String
-  email     String   @unique
+  email     String    @unique
   password  String
-  role      Role
-  status    Status   @default(ACTIVE)
+  role      Role      @default(VIEWER)
+  status    Status    @default(ACTIVE)
+
   records   Record[]
-  createdAt DateTime @default(now())
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([email])
 }
 
 model Record {
-  id        String   @id @default(uuid())
+  id        String      @id @default(uuid())
   amount    Float
   type      RecordType
   category  String
+  currency  String      @default("INR")
   date      DateTime
   notes     String?
+
   userId    String
-  user      User     @relation(fields: [userId], references: [id])
-  createdAt DateTime @default(now())
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  deletedAt DateTime?
+
+  @@index([userId])
+  @@index([type])
+  @@index([category])
+  @@index([date])
 }
 
 enum Role {
