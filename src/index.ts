@@ -1,0 +1,26 @@
+import express from "express";
+import dotenv from "dotenv";
+import {  Request, Response } from "express";
+import { morganMiddleware } from "./utils/morgan";
+
+dotenv.config();
+
+const app = express();
+app.use(express.json());
+app.use(morganMiddleware);
+
+app.get("/", (req, res) => {
+  res.send("API Running 🚀");
+});
+app.get("/health", (req: Request, res: Response) => {
+  res.status(200).json({
+    status: "OK",
+    message: "Server is healthy",
+    timestamp: new Date(),
+  });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
