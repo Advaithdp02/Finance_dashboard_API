@@ -2,13 +2,14 @@ import express from "express";
 import dotenv from "dotenv";
 import {  Request, Response } from "express";
 import { morganMiddleware } from "./utils/morgan";
+import router from "./modules/routes/routes";
 
 dotenv.config();
 
 const app = express();
 app.use(express.json());
 app.use(morganMiddleware);
-
+app.use("/api", router);
 app.get("/", (req, res) => {
   res.send("API Running 🚀");
 });
