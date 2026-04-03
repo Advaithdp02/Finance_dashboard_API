@@ -167,7 +167,7 @@ static async validateUser(email: string, password: string) {
     }
   }
 
-async updateUser(id: string, data: {
+static async updateUser(id: string, data: {
   name?: string;
   email?: string;
   password?: string;
@@ -200,5 +200,4 @@ async updateUser(id: string, data: {
     throw error;
   }
 }
-
 }
