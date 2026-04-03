@@ -1,2 +1,19 @@
 {"level":"info","message":"\u001b[0mGET / \u001b[36m304\u001b[0m 1.316 ms - -\u001b[0m","timestamp":"2026-04-03T06:27:17.977Z"}
 {"level":"info","message":"\u001b[0mGET /health \u001b[32m200\u001b[0m 1.347 ms - 84\u001b[0m","timestamp":"2026-04-03T06:27:22.913Z"}
+{"email":"advaithdp@example.com","level":"info","message":"Login attempt","timestamp":"2026-04-03T10:36:27.644Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-04-03T10:36:28.953Z","userId":"baec0a28-d1fa-4ba7-8e44-77e0c8fc64d9"}
+{"level":"info","message":"\u001b[0mPOST /api/v1/auth/login \u001b[32m200\u001b[0m 1313.822 ms - 606\u001b[0m","timestamp":"2026-04-03T10:36:28.955Z"}
+{"email":"bob@example.com","level":"info","message":"Login attempt","timestamp":"2026-04-03T10:36:28.974Z"}
+{"level":"info","message":"Login successful","timestamp":"2026-04-03T10:36:29.100Z","userId":"6c1387da-1d5c-4315-9151-d8e5921339cf"}
+{"level":"info","message":"\u001b[0mPOST /api/v1/auth/login \u001b[32m200\u001b[0m 126.879 ms - 602\u001b[0m","timestamp":"2026-04-03T10:36:29.100Z"}
+{"email":"charlie@example.com","level":"info","message":"Login attempt","timestamp":"2026-04-03T10:36:29.118Z"}
+{"level":"warn","message":"Login blocked - inactive user","timestamp":"2026-04-03T10:36:29.165Z","userId":"38ab0445-e4c6-4d2b-8a1b-bdabd3f5094f"}
+{"error":"Account is inactive","level":"error","message":"Auth login error","timestamp":"2026-04-03T10:36:29.165Z"}
+{"level":"error","message":"Login controller error Account is inactive","stack":"Error: Account is inactive\n    at AuthService.login (/Users/adu/Desktop/Project/finance-dashboard-backend/src/modules/auth/auth.service.ts:23:15)\n    at login (/Users/adu/Desktop/Project/finance-dashboard-backend/src/modules/auth/auth.controller.ts:10:22)","timestamp":"2026-04-03T10:36:29.170Z"}
+{"level":"info","message":"\u001b[0mPOST /api/v1/auth/login \u001b[31m500\u001b[0m 52.868 ms - 408\u001b[0m","timestamp":"2026-04-03T10:36:29.171Z"}
+{"level":"info","message":"Access granted","path":"/api/v1/users?page=1&limit=10","role":"ADMIN","timestamp":"2026-04-03T10:37:36.809Z","userId":"baec0a28-d1fa-4ba7-8e44-77e0c8fc64d9"}
+{"level":"info","message":"\u001b[0mGET /api/v1/users?page=1&limit=10 \u001b[32m200\u001b[0m 626.181 ms - 978\u001b[0m","timestamp":"2026-04-03T10:37:37.433Z"}
+{"level":"info","message":"Access granted","path":"/api/v1/users","role":"ADMIN","timestamp":"2026-04-03T10:37:37.461Z","userId":"baec0a28-d1fa-4ba7-8e44-77e0c8fc64d9"}
+{"level":"info","message":"\u001b[0mPOST /api/v1/users \u001b[32m201\u001b[0m 313.514 ms - 358\u001b[0m","timestamp":"2026-04-03T10:37:37.774Z"}
+{"level":"info","message":"Access granted","path":"/api/v1/users?page=1&limit=10","role":"ADMIN","timestamp":"2026-04-03T10:38:43.355Z","userId":"baec0a28-d1fa-4ba7-8e44-77e0c8fc64d9"}
+{"level":"info","message":"\u001b[0mGET /api/v1/users?page=1&limit=10 \u001b[32m200\u001b[0m 167.129 ms - 1275\u001b[0m","timestamp":"2026-04-03T10:38:43.519Z"}

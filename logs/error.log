@@ -1,0 +1,2 @@
+{"error":"Account is inactive","level":"error","message":"Auth login error","timestamp":"2026-04-03T10:36:29.165Z"}
+{"level":"error","message":"Login controller error Account is inactive","stack":"Error: Account is inactive\n    at AuthService.login (/Users/adu/Desktop/Project/finance-dashboard-backend/src/modules/auth/auth.service.ts:23:15)\n    at login (/Users/adu/Desktop/Project/finance-dashboard-backend/src/modules/auth/auth.controller.ts:10:22)","timestamp":"2026-04-03T10:36:29.170Z"}
