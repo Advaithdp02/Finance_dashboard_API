@@ -171,6 +171,8 @@ static async updateUser(id: string, data: {
   name?: string;
   email?: string;
   password?: string;
+  role?: any; //wont't be updated
+  status?: any; //wont be updated
 }) {
   try {
     const existingUser = await prisma.user.findUnique({
