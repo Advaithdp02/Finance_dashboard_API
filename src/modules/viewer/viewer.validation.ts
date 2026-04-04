@@ -23,7 +23,11 @@ export const getRecordsSchema = z.object({
 });
 
 export const recentActivitySchema = z.object({
- limit: z.coerce.number().min(1).max(100).default(5),
+  limit: z.coerce
+    .number()
+    .min(1) 
+    .transform((val) => Math.min(val, 10)) 
+    .default(5),
 });
 
 export const trendsSchema = z.object({
