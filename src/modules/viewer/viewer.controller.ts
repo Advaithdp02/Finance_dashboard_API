@@ -7,6 +7,7 @@ import {
   getRecentActivity,
   getTrends,
 } from "./viewer.service";
+import { recentActivitySchema } from "./viewer.validation";
 
 export const getRecordsHandler = async (
   req: Request,
@@ -106,11 +107,10 @@ export const getRecentActivityHandler = async (
 ) => {
   try {
     logger.info("Fetching recent activity", { userId: req.user?.id });
-    const query = {
-      limit: Number(req.query.limit),
-    };
+    
+    const parsed= recentActivitySchema.parse(req.query);
 
-    const data = await getRecentActivity(query);
+    const data = await getRecentActivity(parsed);
 
     logger.info("Recent activity fetched successfully", {
       userId: req.user?.id,
