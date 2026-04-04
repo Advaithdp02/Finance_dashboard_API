@@ -7,6 +7,7 @@ import {
   getTopExpenses,
   getUserBreakdown,
 } from "./analytics.service";
+import { topExpensesSchema } from "./analytics.validation";
 
 export async function categoryBreakdownHandler(
   req: Request,
@@ -83,19 +84,13 @@ export async function cashflowHandler(
   }
 }
 
-export async function topExpensesHandler(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
+export async function topExpensesHandler(req: Request, res: Response, next: NextFunction) {
   try {
     logger.info("Fetching top expenses", { userId: req.user?.id });
-    const query = {
-      ...req.query,
-      limit: Number(req.query.limit),
-    };
 
-    const data = await getTopExpenses(query);
+    const parsed = topExpensesSchema.parse(req.query);
+
+    const data = await getTopExpenses(parsed);
 
     logger.info("Top expenses fetched successfully", {
       userId: req.user?.id,
