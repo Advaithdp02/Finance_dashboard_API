@@ -10,6 +10,6 @@ const router = Router();
 router.use("/v1/users",userRoutes)
 router.use("/v1/auth",authRotes);
 router.use("/v1/viewer", viewerRoutes);
-router.use("/v1/analyst", analyticRoutes);;
+router.use("/v1/analytics", analyticRoutes);;
 
 export default router;

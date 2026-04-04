@@ -17,11 +17,7 @@ export const cashflowSchema = z.object({
 });
 
 export const topExpensesSchema = z.object({
-  limit: z
-    .string()
-    .optional()
-    .transform((val) => (val ? parseInt(val, 10) : 5))
-    .pipe(z.number().min(1).max(100)),
+  limit: z.coerce.number().min(1).max(100).default(5),
 });
 
 export const userBreakdownSchema = z.object({

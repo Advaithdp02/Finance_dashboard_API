@@ -4,16 +4,57 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+const categories = {
+  INCOME: ["Salary", "Freelance", "Dividends", "Bonus"],
+  EXPENSE: ["Rent", "Food", "Transport", "Shopping", "Utilities", "Entertainment"],
+};
+
+function getRandomItem<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function getRandomAmount(type: RecordType) {
+  if (type === RecordType.INCOME) {
+    return Math.floor(Math.random() * 80000) + 20000; // 20k–1L
+  }
+  return Math.floor(Math.random() * 10000) + 200; // 200–10k
+}
+
+function getRandomDate() {
+  const start = new Date(2024, 0, 1);
+  const end = new Date();
+  return new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
+}
+
+function generateRecords(userId: string, count: number) {
+  const records = [];
+
+  for (let i = 0; i < count; i++) {
+    const type = Math.random() > 0.4 ? RecordType.EXPENSE : RecordType.INCOME;
+
+    records.push({
+      userId,
+      amount: getRandomAmount(type),
+      type,
+      category: getRandomItem(categories[type]),
+      currency: "INR",
+      date: getRandomDate(),
+      notes: Math.random() > 0.7 ? "Auto-generated record" : null,
+    });
+  }
+
+  return records;
+}
+
 async function main() {
   console.log("🌱 Seeding database...");
 
-  // Clear existing data
   await prisma.record.deleteMany();
   await prisma.user.deleteMany();
 
   const hashedPassword = await bcrypt.hash("Password@123", 10);
 
-  // ─── Users ───────────────────────────────────────────────────────────────────
+  // Users
   const admin = await prisma.user.create({
     data: {
       name: "Advaith Admin",
@@ -46,128 +87,22 @@ async function main() {
 
   console.log("✅ Users created");
 
-  // ─── Records ─────────────────────────────────────────────────────────────────
+  // 🔥 Generate 150–200 records per user
+  const allRecords = [
+    ...generateRecords(admin.id, 180),
+    ...generateRecords(analyst.id, 160),
+    ...generateRecords(viewer.id, 150),
+  ];
+
+  // Insert in batches (better for performance)
   await prisma.record.createMany({
-    data: [
-      // Advaith's records
-      {
-        userId: admin.id,
-        amount: 85000,
-        type: RecordType.INCOME,
-        category: "Salary",
-        currency: "INR",
-        date: new Date("2024-01-01"),
-        notes: "January salary",
-      },
-      {
-        userId: admin.id,
-        amount: 1200,
-        type: RecordType.EXPENSE,
-        category: "Utilities",
-        currency: "INR",
-        date: new Date("2024-01-05"),
-        notes: "Electricity bill",
-      },
-      {
-        userId: admin.id,
-        amount: 3500,
-        type: RecordType.EXPENSE,
-        category: "Groceries",
-        currency: "INR",
-        date: new Date("2024-01-10"),
-        notes: null,
-      },
-      {
-        userId: admin.id,
-        amount: 15000,
-        type: RecordType.INCOME,
-        category: "Freelance",
-        currency: "INR",
-        date: new Date("2024-01-15"),
-        notes: "Website project payment",
-      },
-      {
-        userId: admin.id,
-        amount: 800,
-        type: RecordType.EXPENSE,
-        category: "Transport",
-        currency: "INR",
-        date: new Date("2024-01-20"),
-        notes: "Monthly metro pass",
-      },
-
-      // Bob's records
-      {
-        userId: analyst.id,
-        amount: 65000,
-        type: RecordType.INCOME,
-        category: "Salary",
-        currency: "INR",
-        date: new Date("2024-01-01"),
-        notes: "January salary",
-      },
-      {
-        userId: analyst.id,
-        amount: 12000,
-        type: RecordType.EXPENSE,
-        category: "Rent",
-        currency: "INR",
-        date: new Date("2024-01-02"),
-        notes: "Monthly rent",
-      },
-      {
-        userId: analyst.id,
-        amount: 4500,
-        type: RecordType.EXPENSE,
-        category: "Food",
-        currency: "INR",
-        date: new Date("2024-01-08"),
-        notes: "Dining and takeout",
-      },
-      {
-        userId: analyst.id,
-        amount: 5000,
-        type: RecordType.INCOME,
-        category: "Dividends",
-        currency: "INR",
-        date: new Date("2024-01-25"),
-        notes: "Quarterly dividend payout",
-      },
-
-      // Charlie's records
-      {
-        userId: viewer.id,
-        amount: 40000,
-        type: RecordType.INCOME,
-        category: "Salary",
-        currency: "INR",
-        date: new Date("2024-01-01"),
-        notes: "January salary",
-      },
-      {
-        userId: viewer.id,
-        amount: 9000,
-        type: RecordType.EXPENSE,
-        category: "Rent",
-        currency: "INR",
-        date: new Date("2024-01-03"),
-        notes: null,
-      },
-      {
-        userId: viewer.id,
-        amount: 2000,
-        type: RecordType.EXPENSE,
-        category: "Entertainment",
-        currency: "INR",
-        date: new Date("2024-01-18"),
-        notes: "OTT subscriptions and movies",
-      },
-    ],
+    data: allRecords,
   });
 
-  console.log("✅ Records created");
+  console.log(`✅ ${allRecords.length} Records created`);
   console.log("🎉 Seeding complete");
-  console.log("\n📋 Login credentials (all users):");
+
+  console.log("\n📋 Login credentials:");
   console.log("   Password: Password@123");
   console.log(`   Admin   : ${admin.email}`);
   console.log(`   Analyst : ${analyst.email}`);
