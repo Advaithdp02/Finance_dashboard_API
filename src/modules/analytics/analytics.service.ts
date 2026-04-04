@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import logger from "../../utils/logger";
+import { withCache, CACHE_TTL } from "../../utils/cache";
 import {
   CategoryBreakdownQuery,
   MonthlyTrendsQuery,
@@ -17,203 +18,231 @@ function buildDateFilter(startDate?: string, endDate?: string) {
   return Object.keys(filter).length > 0 ? filter : undefined;
 }
 
+function buildCacheKey(prefix: string, params: Record<string, unknown>): string {
+  const sorted = Object.keys(params)
+    .sort()
+    .filter((k) => params[k] !== undefined)
+    .map((k) => `${k}=${params[k]}`)
+    .join(":");
+  return `analytics:${prefix}${sorted ? `:${sorted}` : ""}`;
+}
+
+
 export async function getCategoryBreakdown(query: CategoryBreakdownQuery) {
   logger.info("Service: getCategoryBreakdown called", { query });
 
-  const dateFilter = buildDateFilter(query.startDate, query.endDate);
+  const cacheKey = buildCacheKey("category-breakdown", query as Record<string, unknown>);
 
-  const where: Record<string, unknown> = {
-    deletedAt: null,
-  };
+  return withCache(cacheKey, CACHE_TTL.CATEGORY_BREAKDOWN, async () => {
+    const dateFilter = buildDateFilter(query.startDate, query.endDate);
+    const where: Record<string, unknown> = { deletedAt: null };
+    if (dateFilter) where.date = dateFilter;
+    if (query.type) where.type = query.type;
 
-  if (dateFilter) where.date = dateFilter;
-  if (query.type) where.type = query.type;
+    const result = await prisma.record.groupBy({
+      by: ["category"],
+      where,
+      _sum: { amount: true },
+      _count: { id: true },
+      orderBy: { _sum: { amount: "desc" } },
+    });
 
-  const result = await prisma.record.groupBy({
-    by: ["category"],
-    where,
-    _sum: { amount: true },
-    _count: { id: true },
-    orderBy: { _sum: { amount: "desc" } },
+    logger.info("Service: getCategoryBreakdown success", {
+      resultCount: result.length,
+    });
+
+    return result.map((item) => ({
+      category: item.category,
+      totalAmount: item._sum.amount ?? 0,
+      recordCount: item._count.id,
+    }));
   });
-
-  logger.info("Service: getCategoryBreakdown success", {
-    resultCount: result.length,
-  });
-
-  return result.map((item) => ({
-    category: item.category,
-    totalAmount: item._sum.amount ?? 0,
-    recordCount: item._count.id,
-  }));
 }
+
 
 export async function getMonthlyTrends(query: MonthlyTrendsQuery) {
   logger.info("Service: getMonthlyTrends called", { query });
 
-  const dateFilter = buildDateFilter(query.startDate, query.endDate);
+  const cacheKey = buildCacheKey("monthly-trends", query as Record<string, unknown>);
 
-  const where: Record<string, unknown> = { deletedAt: null };
-  if (dateFilter) where.date = dateFilter;
+  return withCache(cacheKey, CACHE_TTL.MONTHLY_TRENDS, async () => {
+    const dateFilter = buildDateFilter(query.startDate, query.endDate);
+    const where: Record<string, unknown> = { deletedAt: null };
+    if (dateFilter) where.date = dateFilter;
 
-  const [incomeRecords, expenseRecords] = await Promise.all([
-    prisma.record.findMany({
-      where: { ...where, type: "INCOME" },
-      select: { amount: true, date: true },
-    }),
-    prisma.record.findMany({
-      where: { ...where, type: "EXPENSE" },
-      select: { amount: true, date: true },
-    }),
-  ]);
+    const [incomeRecords, expenseRecords] = await Promise.all([
+      prisma.record.findMany({
+        where: { ...where, type: "INCOME" },
+        select: { amount: true, date: true },
+      }),
+      prisma.record.findMany({
+        where: { ...where, type: "EXPENSE" },
+        select: { amount: true, date: true },
+      }),
+    ]);
 
-  const monthMap: Record<
-    string,
-    { month: string; totalIncome: number; totalExpense: number }
-  > = {};
+    const monthMap: Record<
+      string,
+      { month: string; totalIncome: number; totalExpense: number }
+    > = {};
 
-  for (const record of incomeRecords) {
-    const month = record.date.toISOString().slice(0, 7);
-    if (!monthMap[month]) {
-      monthMap[month] = { month, totalIncome: 0, totalExpense: 0 };
+    for (const record of incomeRecords) {
+      const month = record.date.toISOString().slice(0, 7);
+      if (!monthMap[month]) {
+        monthMap[month] = { month, totalIncome: 0, totalExpense: 0 };
+      }
+      monthMap[month].totalIncome += Number(record.amount);
     }
-    monthMap[month].totalIncome += Number(record.amount);
-  }
 
-  for (const record of expenseRecords) {
-    const month = record.date.toISOString().slice(0, 7);
-    if (!monthMap[month]) {
-      monthMap[month] = { month, totalIncome: 0, totalExpense: 0 };
+    for (const record of expenseRecords) {
+      const month = record.date.toISOString().slice(0, 7);
+      if (!monthMap[month]) {
+        monthMap[month] = { month, totalIncome: 0, totalExpense: 0 };
+      }
+      monthMap[month].totalExpense += Number(record.amount);
     }
-    monthMap[month].totalExpense += Number(record.amount);
-  }
 
-  const trends = Object.values(monthMap).sort((a, b) =>
-    a.month.localeCompare(b.month)
-  );
+    const trends = Object.values(monthMap).sort((a, b) =>
+      a.month.localeCompare(b.month)
+    );
 
-  logger.info("Service: getMonthlyTrends success", {
-    monthCount: trends.length,
+    logger.info("Service: getMonthlyTrends success", {
+      monthCount: trends.length,
+    });
+
+    return trends;
   });
-
-  return trends;
 }
 
 export async function getCashflow(query: CashflowQuery) {
   logger.info("Service: getCashflow called", { query });
 
-  const dateFilter = buildDateFilter(query.startDate, query.endDate);
-  const where: Record<string, unknown> = { deletedAt: null };
-  if (dateFilter) where.date = dateFilter;
+  const cacheKey = buildCacheKey("cashflow", query as Record<string, unknown>);
 
-  const [incomeAgg, expenseAgg] = await Promise.all([
-    prisma.record.aggregate({
-      where: { ...where, type: "INCOME" },
-      _sum: { amount: true },
-    }),
-    prisma.record.aggregate({
-      where: { ...where, type: "EXPENSE" },
-      _sum: { amount: true },
-    }),
-  ]);
+  return withCache(cacheKey, CACHE_TTL.CASHFLOW, async () => {
+    const dateFilter = buildDateFilter(query.startDate, query.endDate);
+    const where: Record<string, unknown> = { deletedAt: null };
+    if (dateFilter) where.date = dateFilter;
 
-  const totalIncome = Number(incomeAgg._sum.amount ?? 0);
-  const totalExpense = Number(expenseAgg._sum.amount ?? 0);
-  const netBalance = totalIncome - totalExpense;
+    const [incomeAgg, expenseAgg] = await Promise.all([
+      prisma.record.aggregate({
+        where: { ...where, type: "INCOME" },
+        _sum: { amount: true },
+      }),
+      prisma.record.aggregate({
+        where: { ...where, type: "EXPENSE" },
+        _sum: { amount: true },
+      }),
+    ]);
 
-  logger.info("Service: getCashflow success", {
-    totalIncome,
-    totalExpense,
-    netBalance,
+    const totalIncome = Number(incomeAgg._sum.amount ?? 0);
+    const totalExpense = Number(expenseAgg._sum.amount ?? 0);
+    const netBalance = totalIncome - totalExpense;
+
+    logger.info("Service: getCashflow success", {
+      totalIncome,
+      totalExpense,
+      netBalance,
+    });
+
+    return { totalIncome, totalExpense, netBalance };
   });
-
-  return { totalIncome, totalExpense, netBalance };
 }
+
 
 export async function getTopExpenses(query: TopExpensesQuery) {
   logger.info("Service: getTopExpenses called", { query });
 
-  const records = await prisma.record.findMany({
-    where: {
-      deletedAt: null,
-      type: "EXPENSE",
-    },
-    orderBy: { amount: "desc" },
-    take: query.limit ?? 5,
-    select: {
-      id: true,
-      amount: true,
-      category: true,
-      notes: true,
-      date: true,
-      userId: true,
-    },
-  });
+  const cacheKey = buildCacheKey("top-expenses", query as Record<string, unknown>);
 
-  logger.info("Service: getTopExpenses success", {
-    recordCount: records.length,
-  });
+  return withCache(cacheKey, CACHE_TTL.TOP_EXPENSES, async () => {
+    const records = await prisma.record.findMany({
+      where: {
+        deletedAt: null,
+        type: "EXPENSE",
+      },
+      orderBy: { amount: "desc" },
+      take: query.limit ?? 5,
+      select: {
+        id: true,
+        amount: true,
+        category: true,
+        notes: true,
+        date: true,
+        userId: true,
+      },
+    });
 
-  return records.map((r) => ({
-    id: r.id,
-    amount: Number(r.amount),
-    category: r.category,
-    notes: r.notes,
-    date: r.date,
-    userId: r.userId,
-  }));
+    logger.info("Service: getTopExpenses success", {
+      recordCount: records.length,
+    });
+
+    return records.map((r) => ({
+      id: r.id,
+      amount: Number(r.amount),
+      category: r.category,
+      notes: r.notes,
+      date: r.date,
+      userId: r.userId,
+    }));
+  });
 }
+
 
 export async function getUserBreakdown(query: UserBreakdownQuery) {
   logger.info("Service: getUserBreakdown called", { query });
 
-  const dateFilter = buildDateFilter(query.startDate, query.endDate);
-  const where: Record<string, unknown> = { deletedAt: null };
-  if (dateFilter) where.date = dateFilter;
+  const cacheKey = buildCacheKey("user-breakdown", query as Record<string, unknown>);
 
-  const grouped = await prisma.record.groupBy({
-    by: ["userId"],
-    where,
-    _sum: { amount: true },
-    _count: { id: true },
-    orderBy: { _sum: { amount: "desc" } },
-  });
+  return withCache(cacheKey, CACHE_TTL.USER_BREAKDOWN, async () => {
+    const dateFilter = buildDateFilter(query.startDate, query.endDate);
+    const where: Record<string, unknown> = { deletedAt: null };
+    if (dateFilter) where.date = dateFilter;
 
-  const page = query.page ?? 1;
-  const pageSize = query.pageSize ?? 20;
-  const total = grouped.length;
-  const paginated = grouped.slice((page - 1) * pageSize, page * pageSize);
+    const grouped = await prisma.record.groupBy({
+      by: ["userId"],
+      where,
+      _sum: { amount: true },
+      _count: { id: true },
+      orderBy: { _sum: { amount: "desc" } },
+    });
 
-  const userIds = paginated.map((g) => g.userId);
+    const page = query.page ?? 1;
+    const pageSize = query.pageSize ?? 20;
+    const total = grouped.length;
+    const paginated = grouped.slice((page - 1) * pageSize, page * pageSize);
 
-  const users = await prisma.user.findMany({
-    where: { id: { in: userIds } },
-    select: { id: true, email: true, name: true },
-  });
+    const userIds = paginated.map((g) => g.userId);
 
-  const userMap = new Map(users.map((u) => [u.id, u]));
+    const users = await prisma.user.findMany({
+      where: { id: { in: userIds } },
+      select: { id: true, email: true, name: true },
+    });
 
-  const data = paginated.map((item) => ({
-    userId: item.userId,
-    user: userMap.get(item.userId) ?? null,
-    totalAmount: Number(item._sum.amount ?? 0),
-    recordCount: item._count.id,
-  }));
+    const userMap = new Map(users.map((u) => [u.id, u]));
 
-  logger.info("Service: getUserBreakdown success", {
-    total,
-    page,
-    pageSize,
-    returnedCount: data.length,
-  });
+    const data = paginated.map((item) => ({
+      userId: item.userId,
+      user: userMap.get(item.userId) ?? null,
+      totalAmount: Number(item._sum.amount ?? 0),
+      recordCount: item._count.id,
+    }));
 
-  return {
-    data,
-    pagination: {
+    logger.info("Service: getUserBreakdown success", {
       total,
       page,
       pageSize,
-      totalPages: Math.ceil(total / pageSize),
-    },
-  };
+      returnedCount: data.length,
+    });
+
+    return {
+      data,
+      pagination: {
+        total,
+        page,
+        pageSize,
+        totalPages: Math.ceil(total / pageSize),
+      },
+    };
+  });
 }
