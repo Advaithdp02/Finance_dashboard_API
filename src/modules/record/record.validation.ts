@@ -25,11 +25,3 @@ export const updateRecordSchema = z.object({
   }),
 });
 
-export const getRecordsSchema = z.object({
-  query: z.object({
-    type: z.enum(["INCOME", "EXPENSE"]).optional(),
-    category: z.string().optional(),
-    startDate: z.string().optional(),
-    endDate: z.string().optional(),
-  }),
-});

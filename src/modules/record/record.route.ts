@@ -8,7 +8,6 @@ import * as RecordController from "./record.controller";
 import {
   createRecordSchema,
   updateRecordSchema,
-  getRecordsSchema,
 } from "./record.validation";
 
 const router = Router();
