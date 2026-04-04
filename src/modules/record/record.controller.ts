@@ -23,26 +23,7 @@ export const createRecordHandler = async (
   }
 };
 
-export const getRecordsHandler = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try {
-    const records = await RecordService.getRecords(
-      req.query,
-      req.user!.id
-    );
 
-    res.json({
-      success: true,
-      data: records,
-    });
-  } catch (err) {
-    logger.error("Error fetching records", { err });
-    next(err);
-  }
-};
 
 export const updateRecordHandler = async (
   req: Request,

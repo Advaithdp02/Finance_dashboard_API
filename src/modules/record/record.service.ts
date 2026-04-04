@@ -15,28 +15,6 @@ export const createRecord = async (data: any, userId: string) => {
   return record;
 };
 
-export const getRecords = async (query: any, userId: string) => {
-  logger.info("Fetching records", { userId, query });
-
-  const where: any = {
-    userId,
-    deletedAt: null,
-  };
-
-  if (query.type) where.type = query.type;
-  if (query.category) where.category = query.category;
-
-  if (query.startDate || query.endDate) {
-    where.date = {};
-    if (query.startDate) where.date.gte = new Date(query.startDate);
-    if (query.endDate) where.date.lte = new Date(query.endDate);
-  }
-
-  return prisma.record.findMany({
-    where,
-    orderBy: { date: "desc" },
-  });
-};
 
 export const getRecordById = async (id: string, userId: string) => {
   return prisma.record.findFirst({

@@ -15,8 +15,6 @@ const router = Router();
 
 router.post("/",auth,authorize([Role.ADMIN]),validate(createRecordSchema),RecordController.createRecordHandler);
 
-router.get("/",auth,authorize([Role.ADMIN, Role.ANALYST]),validate(getRecordsSchema),RecordController.getRecordsHandler);
-
 router.patch("/:id",auth,authorize([Role.ADMIN]),validate(updateRecordSchema),RecordController.updateRecordHandler);
 
 router.delete("/:id",auth,authorize([Role.ADMIN]),RecordController.deleteRecordHandler);
