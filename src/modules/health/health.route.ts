@@ -5,7 +5,7 @@ import { rateLimit } from "../../middlewares/ratelimit.middleware";
 const router = Router();
 const checkRateLimit = rateLimit({
     window: 60, 
-    limit: 5,
+    limit: 60,
     keyPrefix: "auth:login",
     useUserId: false, 
   })
