@@ -1,6 +1,6 @@
 import "../../helpers/prismaMock";
 import { prismaMock } from "../../helpers/prismaMock";
-import { mockFullUser, mockFullAdminUser } from "../../helpers/fixtures";
+import { mockFullUser } from "../../helpers/fixtures";
 import { UserService } from "../../../modules/user/user.service";
 
 jest.mock("bcrypt", () => ({

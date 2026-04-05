@@ -2,13 +2,11 @@ import { PrismaClient, Role, Status } from "@prisma/client";
 import bcrypt from "bcrypt";
 import logger from "../../utils/logger";
 
-
 const prisma = new PrismaClient();
 
-
 export class UserService {
-// User Creation
-static async createUser(data: {
+  // User Creation
+  static async createUser(data: {
     name: string;
     email: string;
     password: string;
@@ -30,7 +28,7 @@ static async createUser(data: {
           name: data.name,
           email: data.email,
           password: hashedPassword,
-          role: data.role || Role.VIEWER,
+          role: data.role ?? "VIEWER",
         },
       });
 
@@ -42,7 +40,7 @@ static async createUser(data: {
   }
 
   // Fetch User by ID
-static async getUserById(id: string) {
+  static async getUserById(id: string) {
     try {
       const user = await prisma.user.findFirst({
         where: {
@@ -63,7 +61,7 @@ static async getUserById(id: string) {
   }
 
   // fetch users by pagination
-static async getAllUsers(page = 1, limit = 10) {
+  static async getAllUsers(page = 1, limit = 10) {
     try {
       const skip = (page - 1) * limit;
 
@@ -97,7 +95,7 @@ static async getAllUsers(page = 1, limit = 10) {
   }
 
   //Updating User Role
-static async updateUserRole(id: string, role: Role) {
+  static async updateUserRole(id: string, role: Role) {
     try {
       const user = await prisma.user.update({
         where: { id },
@@ -112,7 +110,7 @@ static async updateUserRole(id: string, role: Role) {
   }
 
   //  Update User Status
-static async updateUserStatus(id: string, status: Status) {
+  static async updateUserStatus(id: string, status: Status) {
     try {
       const user = await prisma.user.update({
         where: { id },
@@ -127,7 +125,7 @@ static async updateUserStatus(id: string, status: Status) {
   }
 
   // Soft Delete User
-static async deleteUser(id: string) {
+  static async deleteUser(id: string) {
     try {
       const user = await prisma.user.update({
         where: { id },
@@ -144,7 +142,7 @@ static async deleteUser(id: string) {
   }
 
   // Validate User
-static async validateUser(email: string, password: string) {
+  static async validateUser(email: string, password: string) {
     try {
       const user = await prisma.user.findUnique({
         where: { email },
@@ -167,39 +165,41 @@ static async validateUser(email: string, password: string) {
     }
   }
 
-static async updateUser(id: string, data: {
-  name?: string;
-  email?: string;
-  password?: string;
-  role?: any; //wont't be updated
-  status?: any; //wont be updated
-}) {
-  try {
-    const existingUser = await prisma.user.findUnique({
-      where: { id }
-    });
+  static async updateUser(
+    id: string,
+    data: {
+      name?: string;
+      email?: string;
+      password?: string;
+      role?: any; //wont't be updated
+      status?: any; //wont be updated
+    },
+  ) {
+    try {
+      const existingUser = await prisma.user.findUnique({
+        where: { id },
+      });
 
-    if (!existingUser || existingUser.deletedAt) {
-      throw new Error("User not found");
+      if (!existingUser || existingUser.deletedAt) {
+        throw new Error("User not found");
+      }
+
+      let updatedData: any = { ...data };
+
+      if (data.password) {
+        const hashedPassword = await bcrypt.hash(data.password, 10);
+        updatedData.password = hashedPassword;
+      }
+
+      const user = await prisma.user.update({
+        where: { id },
+        data: updatedData,
+      });
+
+      return user;
+    } catch (error) {
+      logger.error("Error updating user", error);
+      throw error;
     }
-
-    let updatedData: any = { ...data };
-
-    
-    if (data.password) {
-      const hashedPassword = await bcrypt.hash(data.password, 10);
-      updatedData.password = hashedPassword;
-    }
-
-    const user = await prisma.user.update({
-      where: { id },
-      data: updatedData,
-    });
-
-    return user;
-  } catch (error) {
-    logger.error("Error updating user", error);
-    throw error;
   }
-}
 }

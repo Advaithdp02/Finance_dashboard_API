@@ -2,9 +2,6 @@ import "../../helpers/prismaMock";
 import { prismaMock } from "../../helpers/prismaMock";
 import { mockFullRecord } from "../../helpers/fixtures";
 
-jest.mock("../../config/prisma", () => ({
-  default: prismaMock,
-}));
 
 import * as RecordService from "../../../modules/record/record.service";
 
