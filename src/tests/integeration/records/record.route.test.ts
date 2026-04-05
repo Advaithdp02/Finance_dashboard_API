@@ -1,6 +1,6 @@
 import request from "supertest";
 import express, { Express, Request, Response, NextFunction } from "express";
-import recordRouter from "../../../modules/record/record.routes";
+import recordRouter from "../../../modules/record/record.route";
 
 jest.mock("../../../modules/record/record.service");
 jest.mock("../../config/prisma", () => ({ default: {} }));
