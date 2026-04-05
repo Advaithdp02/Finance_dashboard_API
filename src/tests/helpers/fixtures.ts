@@ -88,3 +88,56 @@ export const mockUserGroupBy = [
 export function generateToken(role: string = "ANALYST"): string {
   return `mock-jwt-token-${role.toLowerCase()}`;
 }
+
+
+export const mockFullUser = {
+  id: "user-001",
+  name: "Test User",
+  email: "test@example.com",
+  password: "$2b$10$hashedpasswordvalue1234567890ab",
+  role: "ANALYST" as const,
+  status: "ACTIVE" as const,
+  createdAt: new Date("2024-01-01"),
+  updatedAt: new Date("2024-01-01"),
+  deletedAt: null,
+};
+
+export const mockFullAdminUser = {
+  id: "user-admin",
+  name: "Admin User",
+  email: "admin@example.com",
+  password: "$2b$10$hashedpasswordvalue1234567890ab",
+  role: "ADMIN" as const,
+  status: "ACTIVE" as const,
+  createdAt: new Date("2024-01-01"),
+  updatedAt: new Date("2024-01-01"),
+  deletedAt: null,
+};
+
+export const mockFullViewerUser = {
+  id: "user-viewer",
+  name: "Viewer User",
+  email: "viewer@example.com",
+  password: "$2b$10$hashedpasswordvalue1234567890ab",
+  role: "VIEWER" as const,
+  status: "ACTIVE" as const,
+  createdAt: new Date("2024-01-01"),
+  updatedAt: new Date("2024-01-01"),
+  deletedAt: null,
+};
+
+export const mockFullRecord = {
+  id: "record-001",
+  type: "EXPENSE" as const,
+  amount: 250.5,
+  category: "Food",
+  notes: "Lunch",
+  date: new Date("2024-03-15"),
+  currency: "INR",
+  userId: "user-001",
+  createdAt: new Date("2024-03-15"),
+  updatedAt: new Date("2024-03-15"),
+  deletedAt: null,
+};
+
+export const mockJwtToken = "mock.jwt.token";
