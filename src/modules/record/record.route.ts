@@ -9,13 +9,22 @@ import {
   createRecordSchema,
   updateRecordSchema,
 } from "./record.validation";
+import { rateLimit } from "../../middlewares/ratelimit.middleware";
 
 const router = Router();
+const recordLimiter = rateLimit({
+  window: 60,
+  limit: 100, 
+  keyPrefix: "record",
+  useUserId: true,
+});
+router.use(auth, authorize([Role.ADMIN]),recordLimiter);
 
-router.post("/",auth,authorize([Role.ADMIN]),validate(createRecordSchema),RecordController.createRecordHandler);
 
-router.patch("/:id",auth,authorize([Role.ADMIN]),validate(updateRecordSchema),RecordController.updateRecordHandler);
+router.post("/",validate(createRecordSchema),RecordController.createRecordHandler);
 
-router.delete("/:id",auth,authorize([Role.ADMIN]),RecordController.deleteRecordHandler);
+router.patch("/:id",validate(updateRecordSchema),RecordController.updateRecordHandler);
+
+router.delete("/:id",RecordController.deleteRecordHandler);
 
 export default router;

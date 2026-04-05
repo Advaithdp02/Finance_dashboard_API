@@ -19,10 +19,17 @@ import {
   topExpensesSchema,
   userBreakdownSchema,
 } from "./analytics.validation";
+import { rateLimit } from "../../middlewares/ratelimit.middleware";
 
 const router = Router();
+const analyticsLimiter = rateLimit({
+  window: 60,
+  limit: 120, 
+  keyPrefix: "analytics",
+  useUserId: true,
+});
 
-router.use(auth, authorize([Role.ANALYST, Role.ADMIN]));
+router.use(auth, authorize([Role.ANALYST, Role.ADMIN]),analyticsLimiter);
 
 router.get("/category-breakdown", validate(categoryBreakdownSchema), categoryBreakdownHandler);
 router.get("/monthly", validate(monthlyTrendsSchema), monthlyTrendsHandler);

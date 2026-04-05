@@ -17,15 +17,25 @@ import {
   trendsSchema,
 } from "./viewer.validation";
 import { validate } from "../../middlewares/validate.middleware";
+import { rateLimit } from "../../middlewares/ratelimit.middleware";
 
 const router = Router();
 
 const allowedRoles = [Role.VIEWER, Role.ANALYST, Role.ADMIN];
 
-router.get("/records", auth, authorize(allowedRoles), validate(getRecordsSchema), getRecordsHandler);
-router.get("/records/:id", auth, authorize(allowedRoles), getRecordByIdHandler);
-router.get("/dashboard/summary", auth, authorize(allowedRoles), getSummaryHandler);
-router.get("/dashboard/recent-activity", auth, authorize(allowedRoles), validate(recentActivitySchema), getRecentActivityHandler);
-router.get("/dashboard/trends", auth, authorize(allowedRoles), validate(trendsSchema), getTrendsHandler);
+const viewerLimiter = rateLimit({
+  window: 60, 
+  limit: 120, 
+  keyPrefix: "viewer",
+  useUserId: true,
+});
+
+router.use(auth, authorize(allowedRoles),viewerLimiter);
+
+router.get("/records",validate(getRecordsSchema), getRecordsHandler);
+router.get("/records/:id",getRecordByIdHandler);
+router.get("/dashboard/summary",getSummaryHandler);
+router.get("/dashboard/recent-activity",validate(recentActivitySchema), getRecentActivityHandler);
+router.get("/dashboard/trends",validate(trendsSchema), getTrendsHandler);
 
 export default router;
