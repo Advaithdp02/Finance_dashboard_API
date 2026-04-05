@@ -1,6 +1,5 @@
 import express from "express";
 import dotenv from "dotenv";
-import {  Request, Response } from "express";
 import { morganMiddleware } from "./utils/morgan";
 import router from "./modules/routes/routes";
 import { connectRedis } from "./config/redis";
@@ -18,13 +17,6 @@ app.get("/", (req, res) => {
   res.send("API Running 🚀");
 });
 
-app.get("/health", (req: Request, res: Response) => {
-  res.status(200).json({
-    status: "OK",
-    message: "Server is healthy",
-    timestamp: new Date(),
-  });
-});
 
 const PORT = process.env.PORT || 3000;
 
