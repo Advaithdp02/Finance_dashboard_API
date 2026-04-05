@@ -1,0 +1,1400 @@
+{
+  "info": {
+    "_postman_id": "e3922d7a-ab55-40e5-8ac3-407fa845edc7",
+    "name": "Finance",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "42751442"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n       \"email\": \"advaithdp@example.com\",\n    \"password\": \"Password@123\"\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/auth/login",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "category-breakdown",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjhlMjAzOGRlLTM1MGQtNDFiYi05YzUwLTM1MTk4N2FlNWJkZCIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM3MjgxMCwiZXhwIjoxNzc1NDU5MjEwfQ.xy2HjLh2pg5FLTI4Csjqh8JRQ4QHpfMbPU5bryQxHKY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/category-breakdown",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "category-breakdown"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "category-breakdown type",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM2NzU3NSwiZXhwIjoxNzc1NDUzOTc1fQ.hkH5bKqVhiQWXAvVc3XJTq26e6sSuEtSOSdNggr2rEY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/category-breakdown?type=EXPENSE",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "category-breakdown"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "EXPENSE"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "category break down with type and date",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/category-breakdown?type=INCOME&startDate=2024-01-01&endDate=2024-12-31",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "category-breakdown"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "INCOME"
+            },
+            {
+              "key": "startDate",
+              "value": "2024-01-01"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-12-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "monthly analytics",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/monthly",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "monthly"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "monthly analytics with params",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/monthly?startDate=2024-01-01&endDate=2024-06-30",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "monthly"
+          ],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2024-01-01"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-06-30"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cashflow",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/cashflow",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "cashflow"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cashflow with params",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/cashflow?startDate=2024-01-01&endDate=2024-12-31",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "cashflow"
+          ],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2024-01-01"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-12-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Top Expenses",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/top-expenses",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "top-expenses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Top expenses with params",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/top-expenses?limit=10",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "top-expenses"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User breakdown",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/user-breakdown",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "user-breakdown"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User Break Down with pagination",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/user-breakdown?page=1&pageSize=10",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "user-breakdown"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "pageSize",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User break down with date",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/user-breakdown?startDate=2024-01-01&endDate=2024-12-31",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "user-breakdown"
+          ],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2024-01-01"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-12-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Viewer records",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/records",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "records"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Viewer request with pagination",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/records?page=2&limit=20",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "records"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Viewer request with filter type",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/records?type=EXPENSE",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "records"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "EXPENSE"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Viewer request by Category",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/analytics/category-breakdown?category=Food",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "category-breakdown"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "Food"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "viewer request by date",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/records?startDate=2024-01-01&endDate=2024-03-31",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "records"
+          ],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2024-01-01"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-03-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Viewer request sort by",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/records?sortBy=amount&order=asc",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "records"
+          ],
+          "query": [
+            {
+              "key": "sortBy",
+              "value": "amount"
+            },
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Viewer request combined",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/records?type=EXPENSE&category=Food&startDate=2024-01-01&endDate=2024-12-31&sortBy=amount&order=desc&page=1&limit=5",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "records"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "EXPENSE"
+            },
+            {
+              "key": "category",
+              "value": "Food"
+            },
+            {
+              "key": "startDate",
+              "value": "2024-01-01"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-12-31"
+            },
+            {
+              "key": "sortBy",
+              "value": "amount"
+            },
+            {
+              "key": "order",
+              "value": "desc"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Viewer Single request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/records/283844c1-ce09-4e8e-8ed3-13a0509bd834",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "records",
+            "283844c1-ce09-4e8e-8ed3-13a0509bd834"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DashBoard Summary",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/dashboard/summary",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "dashboard",
+            "summary"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recent activity",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/dashboard/recent-activity",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "dashboard",
+            "recent-activity"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recent activity with limit",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/dashboard/recent-activity?limit=80",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "dashboard",
+            "recent-activity"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "80"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Trends",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/dashboard/trends",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "dashboard",
+            "trends"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Trends with date",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/viewer/dashboard/trends?startDate=2024-01-01&endDate=2024-12-31",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "viewer",
+            "dashboard",
+            "trends"
+          ],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2024-01-01"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-12-31"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Creation of record by ADMIN",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTI5NzA2NSwiZXhwIjoxNzc1MzgzNDY1fQ.nGanoLQyLXPGN_dLvFDryX5upPSJ175mszuifZYee1s",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 800,\n  \"type\": \"EXPENSE\",\n  \"category\": \"Shopping\",\n  \"currency\": \"INR\",\n  \"date\": \"2026-04-04T16:00:00.000Z\",\n  \"notes\": \"Clothes\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/records",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "records"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "list of users",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjhlMjAzOGRlLTM1MGQtNDFiYi05YzUwLTM1MTk4N2FlNWJkZCIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM3NDI4OSwiZXhwIjoxNzc1NDYwNjg5fQ.h6ShYidUNLw70aWwOD1sw_-50u2ceCWd6bmhErqvFvo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/users?page=1&limit=10",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "user from his ID",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjhlMjAzOGRlLTM1MGQtNDFiYi05YzUwLTM1MTk4N2FlNWJkZCIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM3NDI4OSwiZXhwIjoxNzc1NDYwNjg5fQ.h6ShYidUNLw70aWwOD1sw_-50u2ceCWd6bmhErqvFvo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n       \"email\": \"advaithdp@example.com\",\n    \"password\": \"Password@123\"\n  }"
+        },
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/users/36a657a6-eaf1-4c62-a41d-085048522a3e",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "36a657a6-eaf1-4c62-a41d-085048522a3e"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "creating user",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjhlMjAzOGRlLTM1MGQtNDFiYi05YzUwLTM1MTk4N2FlNWJkZCIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM3NDI4OSwiZXhwIjoxNzc1NDYwNjg5fQ.h6ShYidUNLw70aWwOD1sw_-50u2ceCWd6bmhErqvFvo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"XYZ\",\n  \"email\": \"XYZ@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"VIEWER\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/users/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Change role",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjhlMjAzOGRlLTM1MGQtNDFiYi05YzUwLTM1MTk4N2FlNWJkZCIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM3NDg1NSwiZXhwIjoxNzc1NDYxMjU1fQ.hX--6G5Bgw-LkHcRgldUIY2KZyrAqR2lL9WUFFQ2MpQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"VIEWER\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/users/53eebbc9-7e68-428a-85c2-54e558a1d668/role",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "53eebbc9-7e68-428a-85c2-54e558a1d668",
+            "role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Change Status",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjhlMjAzOGRlLTM1MGQtNDFiYi05YzUwLTM1MTk4N2FlNWJkZCIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM3NDg1NSwiZXhwIjoxNzc1NDYxMjU1fQ.hX--6G5Bgw-LkHcRgldUIY2KZyrAqR2lL9WUFFQ2MpQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"status\":\"INACTIVE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/users/53eebbc9-7e68-428a-85c2-54e558a1d668/status",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "53eebbc9-7e68-428a-85c2-54e558a1d668",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Change self",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM3NjA5MSwiZXhwIjoxNzc1NDYyNDkxfQ.eXFx-bcfOkCA-paVGt0fD3uLKaOi5pq4w2yO1UgpeUE",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\":\"AdvaithDP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/users/self",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "self"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Record",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM1YjZlZTQ0LTgwMTYtNDkxZi04ZGI4LTdlN2E2NjMxZTRiYiIsInJvbGUiOiJBRE1JTiIsInN0YXR1cyI6IkFDVElWRSIsImlhdCI6MTc3NTM3NjA5MSwiZXhwIjoxNzc1NDYyNDkxfQ.eXFx-bcfOkCA-paVGt0fD3uLKaOi5pq4w2yO1UgpeUE",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"amount\":900\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1/api/v1/records/826b61fc-ad34-48d9-91c6-9555c71133c2",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "records",
+            "826b61fc-ad34-48d9-91c6-9555c71133c2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

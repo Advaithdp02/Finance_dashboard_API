@@ -20,7 +20,7 @@ export const updateRecordSchema = z.object({
     type: z.enum(["INCOME", "EXPENSE"]).optional(),
     category: z.string().optional(),
     currency: z.string().optional(),
-    date: z.string().datetime().optional(),
+    date: z.iso.datetime().optional(),
     notes: z.string().optional(),
   }),
 });

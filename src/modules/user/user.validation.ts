@@ -39,11 +39,9 @@ export const updateUserSchema = z.object({
 
 //update role for admin
 export const updateUserRoleSchema = z.object({
-  body: z
-    .object({
-      role: z.enum(Role),
-    })
-    .strict(),
+  body: z.object({
+    role: z.enum(Object.values(Role) as [string, ...string[]]),
+  }),
 });
 
 // Update Status for admin
