@@ -825,6 +825,23 @@ docker-compose down -v        # Stop and remove volumes (wipes DB)
 ```
 
 ---
+## 📮 Postman Collection
+
+You can test all API endpoints using the provided Postman collection.
+
+### 📥 Import Collection
+
+1. Open Postman
+2. Click **Import**
+3. Select the file:Finance.postman_collection.json
+4. Import the collection into Postman
+5. Update base URL if needed:
+   - http://localhost:3000/api/v1  
+   - or http://localhost/api/v1 (Docker + NGINX)
+6. Run `POST /auth/login` to get JWT token
+7. Add token in Authorization → Bearer Token
+
+---
 
 ## 🔭 Future Improvements
 
